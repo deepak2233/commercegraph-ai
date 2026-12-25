@@ -2,7 +2,7 @@
 // The Python FastAPI engine remains the authoritative service implementation.
 const synonyms={present:"gift",gifts:"gift",mugs:"mug",cups:"cup",jewellery:"jewelry",xmas:"christmas",colour:"color",candleholder:"candle holder"};
 const policy="commerce-policy/1.0",model="browser-hybrid-tfidf/1.0";
-function norm(s){return (s.normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]).map(w=>synonyms[w]||w).join(" ");}
+function norm(s){return (s.normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]).map(w=>Object.hasOwn(synonyms,w)?synonyms[w]:w).join(" ");}
 function grams(s,chars){
  const words=s.split(/\s+/).filter(Boolean),r=[];
  if(!chars){for(let i=0;i<words.length;i++){r.push(words[i]);if(i+1<words.length)r.push(words[i]+" "+words[i+1]);}return r;}
@@ -57,3 +57,4 @@ export function createPreview(catalog,recommendations){
   throw Error("Not supported in the browser research preview.");
  }};
 }
+export {norm,createIndex};

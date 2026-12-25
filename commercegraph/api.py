@@ -152,7 +152,9 @@ def build_app(catalog_path=None,db_path=None, mode=None, keys=None):
     @app.get("/temporal",include_in_schema=False)
     def temporal_ui():return FileResponse(ROOT/"web/temporal.html")
     app.mount("/assets",StaticFiles(directory=ROOT/"web"),name="assets")
+    @app.get("/search.html",include_in_schema=False)
+    def classic_search():return FileResponse(ROOT/"web/index.html")
     @app.get("/",include_in_schema=False)
-    def home():return FileResponse(ROOT/"web/index.html")
+    def home():return FileResponse(ROOT/"web/temporal.html")
     return app
 app=build_app()

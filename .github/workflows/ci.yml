@@ -19,4 +19,5 @@ jobs:
       - run: node --check web/app.js
       - run: node --check web/temporal-ui.mjs
       - run: node tests/preview.test.mjs
+      - run: node tests/temporal-preview.test.mjs
       - run: node scripts/build-preview.mjs

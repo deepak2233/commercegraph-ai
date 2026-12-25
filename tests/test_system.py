@@ -15,7 +15,7 @@ class TestSystem(unittest.TestCase):
     def search(self,**kw):
         r=self.client.post("/api/v1/search",json={"query":"ceramic mug",**kw});self.assertEqual(r.status_code,200,r.text);return r.json()
     def test_health_ui(self):
-        self.assertEqual(self.client.get("/ready").status_code,200);self.assertIn("CommerceGraph",self.client.get("/").text)
+        self.assertEqual(self.client.get("/ready").status_code,200);self.assertIn("CommerceGraph",self.client.get("/").text);self.assertIn("Decision lab",self.client.get("/").text);self.assertEqual(self.client.get("/search.html").status_code,200);self.assertEqual(self.client.get("/assets/workspace.css").status_code,200)
     def test_search_and_replay(self):
         d=self.search();self.assertEqual(d["status"],"ok");self.assertEqual(d["results"][0]["product"]["id"],"test-1");self.assertEqual(self.client.get("/api/v1/decisions/"+d["decision_id"]).json(),d)
     def test_unknown_stock_fails_closed(self):

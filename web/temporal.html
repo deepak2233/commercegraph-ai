@@ -1,8 +1,95 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CommerceGraph | Temporal workbench</title><link rel="stylesheet" href="/assets/style.css"></head>
-<body data-preview="false"><div class="shell"><aside><a class="brand" href="/"><span class="mark">◈</span><span>CommerceGraph<small>Decision studio</small></span></a><nav><a class="nav" href="/">Search lab</a><a class="nav active" href="/temporal.html">Temporal workbench</a></nav><div class="aside-note">Historical data, not live merchant offers.</div></aside><main>
-<header><div><p class="eyebrow">EVIDENCE WORKBENCH</p><h1>Temporal graph</h1><p id="subtitle">Explore graph retrieval, dated observations and signed decisions.</p></div><div id="auth" class="header-right"><label for="temporal-key">API key (optional)</label><input type="password" id="temporal-key" autocomplete="off"><button id="load">Connect</button></div></header>
-<div class="metrics"><article><label>Graph scope</label><strong id="mode-label">Loading</strong><small id="scope-note">Read-only public research data</small></article><article><label>Monthly observations</label><strong id="monthly-count">—</strong><small>Positive transaction prices</small></article><article><label>Source records</label><strong id="rows-count">—</strong><small>UCI Online Retail II</small></article><article><label>Proof mode</label><strong id="proof-mode">—</strong><small>No commercial actions</small></article></div>
-<div class="notice" id="temporal-error" role="alert" hidden></div>
-<div class="panel"><h2>Graph-grounded discovery</h2><form id="temporal-form"><label>Discovery text <input id="temporal-query" value="vintage mug" maxlength="400" placeholder="Product keywords"></label><div class="filters"><label>Related SKU (optional)<input id="related-sku" placeholder="21066"></label><label>Required title tokens (comma separated)<input id="terms" placeholder="mug, red"></label><label>Verified material<input id="material" placeholder="ceramic"></label><label>Historical GBP budget<input id="price" type="number" min="0" max="1000000" step=".01" placeholder="Optional"></label><label class="check"><input type="checkbox" id="needs-stock"> Require live stock</label></div><button class="primary" type="submit">Run graph discovery</button></form><p id="form-note" class="subtle">Title tokens are not verified material or fit. Budget applies to the historical reference price only.</p></div>
-<div class="workspace"><section class="panel"><div class="section-head"><h2>Candidate paths</h2><span class="pill" id="v2-state">Ready</span></div><p id="v2-summary" class="subtle"></p><div id="graph-results"></div></section><section class="panel"><h2>Evidence &amp; proof</h2><div id="graph-detail"><p class="subtle">Select a candidate.</p></div><h2 class="section-gap">Monthly price observations</h2><div id="months"><p class="subtle">A price observation is not a continuously valid offer.</p></div></section></div>
-</main></div><script type="module" src="/assets/temporal-ui.mjs"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Graph-grounded commerce discovery and temporal evidence exploration."><title>CommerceGraph | Decision Studio</title><link rel="stylesheet" href="/assets/workspace.css"></head>
+<body data-preview="false">
+<div class="layout">
+<aside class="sidebar" aria-label="Main navigation">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>commerce<span>graph</span></b><small>Decision studio</small></span></a>
+  <div class="workspace-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="nav-item active" data-view="workbench" aria-current="page"><span class="nav-icon">◈</span> Decision lab</button>
+    <button class="nav-item" data-view="history"><span class="nav-icon">◷</span> Session history <span class="nav-count" id="history-count">0</span></button>
+    <button class="nav-item" data-view="data"><span class="nav-icon">▥</span> Data &amp; methodology</button>
+    <a class="nav-item" href="/search.html"><span class="nav-icon">⌕</span> Classic search</a>
+  </nav>
+  <div class="sidebar-bottom"><div class="environment"><span class="connection-dot" id="connection-dot"></span><div><strong id="connection-label">Connecting</strong><p id="connection-detail">Loading historical catalog</p></div></div><a href="https://github.com/deepak2233/commercegraph-ai" target="_blank" rel="noopener noreferrer" class="source-link">View project on GitHub <span>↗</span></a></div>
+</aside>
+<div class="content">
+  <header class="topbar"><div class="breadcrumb"><span>Workspace</span><span class="slash">/</span><strong id="breadcrumb">Decision lab</strong></div><div class="top-actions"><span id="mode-badge" class="mode-badge"><i></i> Loading</span><button id="reset" class="quiet-button" type="button">↺ Reset lab</button><div id="auth" class="auth"><label class="sr-only" for="temporal-key">API key</label><input type="password" id="temporal-key" autocomplete="off" placeholder="API key"><button id="load" type="button">Connect</button></div></div></header>
+  <main id="main">
+    <section id="view-workbench" class="view">
+    <div class="page-title"><div><h1>Make every decision<br class="mobile-break"> explainable.</h1><p>Explore why a product qualifies, trace its evidence, and examine how real observations change over time.</p></div><button id="data-shortcut" class="outline-btn" type="button">▥ Data provenance</button></div>
+    <div class="metrics" aria-label="Actual dataset metrics">
+      <article class="metric"><span>Historical products</span><strong id="product-count">—</strong><small><span class="metric-icon purple">●</span> Source catalog</small></article>
+      <article class="metric"><span>Graph assertions</span><strong id="graph-count">—</strong><small><span class="metric-icon teal">●</span> Historical evidence</small></article>
+      <article class="metric"><span>Price observations</span><strong id="monthly-count">—</strong><small><span class="metric-icon amber">●</span> Calendar-month aggregates</small></article>
+      <article class="metric"><span>Transaction rows</span><strong id="rows-count">—</strong><small>UCI Online Retail II</small></article>
+    </div>
+    <div class="error-banner" id="temporal-error" role="alert" hidden></div>
+    <section class="panel query-panel" aria-labelledby="query-heading">
+      <div class="panel-heading"><div><h2 id="query-heading">Explore a decision</h2><p>Search the catalog or choose a scenario to see the evidence policy in action.</p></div><button id="constraints-toggle" class="outline-btn" type="button" aria-expanded="false" aria-controls="constraints">☷ Constraints <span class="count-pill" id="constraint-count">0</span></button></div>
+      <form id="temporal-form">
+        <div class="search-row"><label class="search-input"><span aria-hidden="true">⌕</span><span class="sr-only">Discovery keywords</span><input id="temporal-query" value="vintage mug" maxlength="400" placeholder="Search historical products, e.g. vintage mug"></label><button class="primary-btn" id="run" type="submit">Run discovery <span>↗</span></button></div>
+        <div class="scenario-row" aria-label="Guided scenarios"><span>Try:</span><button class="scenario active" type="button" data-scenario="discovery">Product discovery</button><button class="scenario" type="button" data-scenario="related">Basket relationships</button><button class="scenario" type="button" data-scenario="budget">Historical budget</button><button class="scenario" type="button" data-scenario="stock">Missing live stock</button><button class="scenario" type="button" data-scenario="material">Unverified material</button></div>
+        <div class="constraints" id="constraints" hidden>
+          <label>Related SKU<input id="related-sku" maxlength="128" placeholder="e.g. 21066"></label>
+          <label>Required title tokens<input id="terms" maxlength="300" placeholder="red, mug"></label>
+          <label>Verified material<input id="material" maxlength="64" placeholder="e.g. ceramic"></label>
+          <label>Historical budget (GBP)<input id="price" type="number" min="0" max="1000000" step=".01" placeholder="Any price"></label>
+          <label class="switch-label"><input id="needs-stock" type="checkbox"><span>Require live stock</span></label>
+          <button class="text-button" id="clear-constraints" type="button">Clear constraints</button>
+          <p class="constraint-note">Title words are not verified attributes. All dataset prices are historical; no live stock or offers are available.</p>
+        </div>
+      </form>
+      <div id="active-constraints" class="active-constraints" hidden></div>
+    </section>
+    <section class="run-overview" aria-label="Current decision summary">
+      <div class="run-state"><span id="v2-state" class="state-chip neutral">Ready</span><span id="v2-summary">Load a decision to explore its evidence.</span></div>
+      <div class="run-stats"><span>Lexical <b id="lex-count">—</b></span><span>Graph paths <b id="graph-path-count">—</b></span><span>Graph only <b id="graph-only-count">—</b></span><span class="run-duration" id="run-duration"></span></div>
+    </section>
+    <div class="decision-grid">
+      <section class="panel candidates" aria-labelledby="candidates-title">
+        <div class="panel-heading"><div><h2 id="candidates-title">Candidates</h2><p>Choose a result to inspect its graph.</p></div><button id="compare" type="button" class="outline-btn compact" disabled>Compare <span id="compare-count">0/2</span></button></div>
+        <div class="segmented" aria-label="Candidate status"><button class="selected" id="eligible-tab" data-result-filter="eligible" aria-pressed="true" type="button">Eligible <span id="eligible-count">0</span></button><button id="blocked-tab" data-result-filter="blocked" aria-pressed="false" type="button">Blocked <span id="blocked-count">0</span></button></div>
+        <div id="graph-results" class="candidate-list" aria-live="polite"><div class="empty">Preparing the graph…</div></div>
+      </section>
+      <section class="panel inspector" aria-labelledby="graph-title">
+        <div class="panel-heading inspector-heading"><div><h2 id="graph-title">Knowledge graph</h2><p id="selected-caption">Select a candidate to explore its relationships.</p></div><div class="zoom-toolbar" aria-label="Graph view"><button id="zoom-out" aria-label="Zoom out" title="Zoom out" type="button">−</button><button id="zoom-in" aria-label="Zoom in" title="Zoom in" type="button">+</button><button id="fit-graph" aria-label="Fit graph" title="Fit graph" type="button">⤢</button></div></div>
+        <div class="graph-surface">
+          <canvas id="network" aria-label="Interactive graph showing the selected historical product and evidence relationships" tabindex="0"></canvas>
+          <div class="graph-overlay"><span class="graph-live"><i></i> Evidence graph</span><span id="graph-node-count">0 nodes</span></div>
+          <div class="graph-legend"><span><i class="legend-product"></i> Product</span><span><i class="legend-token"></i> Title fact</span><span><i class="legend-related"></i> Co-purchase</span><span><i class="legend-evidence"></i> Evidence</span></div>
+        </div>
+        <div class="graph-selection"><div><span class="micro-label" id="node-kind">SELECT A NODE</span><strong id="node-label">Explore a relationship</strong><p id="node-description">Click a node, or choose its relationship below.</p></div><button id="explore-related" class="outline-btn compact" type="button" hidden>Explore SKU ↗</button></div>
+        <div id="node-list" class="node-list" aria-label="Graph node alternatives"></div>
+        <div class="detail-tabs" aria-label="Evidence detail">
+          <button class="active" data-detail="overview" type="button" aria-pressed="true">Policy checks <span id="policy-count"></span></button>
+          <button data-detail="price" type="button" aria-pressed="false">Price timeline</button>
+          <button data-detail="evidence" type="button" aria-pressed="false">Fact ledger</button>
+        </div>
+        <div id="detail-overview" class="detail-page">
+          <div id="graph-detail" class="policy-list"><p class="muted">No candidate selected.</p></div>
+          <div id="proof-panel" class="proof-panel" hidden></div>
+        </div>
+        <div id="detail-price" class="detail-page" hidden>
+          <div id="months" class="timeline">
+            <div class="timeline-header"><div><span class="micro-label">OBSERVED MEDIAN</span><strong id="timeline-value">—</strong><p id="timeline-month" class="muted">Select an observation</p></div><div class="segmented timeline-range"><button type="button" data-period="all" class="selected" aria-pressed="true">All</button><button type="button" data-period="12" aria-pressed="false">12 mo</button><button type="button" data-period="6" aria-pressed="false">6 mo</button></div></div>
+            <canvas id="price-chart" aria-label="Historical monthly median and min-max price observations"></canvas>
+            <label class="range-label">Explore observation <input id="month-range" type="range" min="0" max="0" value="0" disabled></label>
+            <div class="price-summary" id="price-summary">No observation loaded.</div>
+            <p class="muted small">The shaded area shows observed minimum–maximum prices. Calendar-month aggregates are not continuous offers.</p>
+          </div>
+        </div>
+        <div id="detail-evidence" class="detail-page" hidden><div id="fact-ledger"><p class="muted">Select a candidate.</p></div></div>
+      </section>
+    </div>
+    <div class="bottom-note"><span>ⓘ Research environment: historical data only. No transaction, inventory promise or commercial action is executed.</span><a href="https://doi.org/10.24432/C5CG6D" target="_blank" rel="noopener noreferrer">Dataset attribution ↗</a></div>
+    </section>
+    <section id="view-history" class="view" hidden><div class="page-title"><div><h1>Session history</h1><p>Reopen and compare decisions made during this browser session. No persistent browser history is stored.</p></div><button id="clear-history" class="outline-btn">Clear session</button></div><div class="panel history-panel"><div id="history-list"><div class="empty">Run a decision to start your session.</div></div></div></section>
+    <section id="view-data" class="view" hidden><div class="page-title"><div><h1>Data &amp; methodology</h1><p>Understand the source, graph semantics and limits of each evidence class.</p></div><a class="outline-btn" href="https://github.com/deepak2233/commercegraph-ai/blob/main/docs/STARTUP_ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture ↗</a></div><div class="data-grid"><section class="panel data-panel"><h2>Source manifest</h2><div id="manifest-list"></div><p><a href="https://archive.ics.uci.edu/dataset/502/online+retail+ii" target="_blank" rel="noopener noreferrer">UCI Online Retail II · CC BY 4.0 ↗</a></p></section><section class="panel data-panel"><h2>What the graph can establish</h2><div class="evidence-class"><b>Historical catalog</b><p>Observed product identity and title tokens; not an authoritative material or fit claim.</p></div><div class="evidence-class"><b>Co-purchase association</b><p>Training-period shared baskets, not product compatibility or a causal relation.</p></div><div class="evidence-class"><b>Temporal observations</b><p>Monthly positive transaction aggregates. No historical percentile is a live offer.</p></div><div class="evidence-class"><b>Decision verification</b><p id="proof-explanation">In backend mode, a short-lived HMAC-signed certificate can be independently re-evaluated. No commercial action is authorized.</p></div></section></div></section>
+  </main>
+</div>
+</div>
+<dialog id="compare-dialog"><div class="dialog-head"><div><h2>Compare candidates</h2><p class="muted">Historical evidence and policy checks side by side.</p></div><button id="close-compare" class="outline-btn" aria-label="Close comparison" type="button">×</button></div><div id="compare-body"></div></dialog>
+<script type="module" src="/assets/temporal-ui.mjs"></script>
+</body></html>

@@ -32,7 +32,7 @@ Try:
 
 **[Launch the live CommerceGraph Decision Studio](https://commercegraph-ai.vercel.app)**
 
-The static demo uses the same historical aggregates, a browser implementation of the hybrid retrieval and policy rules, and local session-memory decisions. It does not send queries to a server, use the FastAPI SQLite ledger, or execute commerce actions. This is a portfolio preview, not a hosted production API.
+The home page is the interactive Decision Studio: guided graph discovery scenarios, candidate selection and comparison, a zoomable/pannable evidence network, actual monthly price charts with observation selection, fact and policy tabs, and in-memory session replay. The earlier search and ledger UI is still available at /search.html. The static demo uses the same historical aggregates, a browser implementation of hybrid retrieval and graph constraints, and local session-memory decisions. It does not send queries to a server, use the FastAPI SQLite ledger, or execute commerce actions. This is a portfolio preview, not a hosted production API.
 
 Build locally: `node scripts/build-preview.mjs`, then `python -m http.server 8080 --directory dist`. Vercel can build the static site directly using the included configuration.
 
@@ -83,6 +83,7 @@ See [evaluation report](docs/EVALUATION.md) for exact split, scope, limitations 
 python -m unittest discover -s tests -v
 node --check web/app.js
 node tests/preview.test.mjs
+node tests/temporal-preview.test.mjs
 node scripts/build-preview.mjs
 mkdir -p data/runtime
 # Ensure the non-root container UID 10001 can write data/runtime.
