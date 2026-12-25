@@ -34,3 +34,6 @@ Primary sources:
 Historical source 2009–2011, 1,067,371 original rows. Cleaned eligible 1,055,161, 4,634 catalog items after excluding non-product codes and requiring at least three positive transaction lines. Source ZIP SHA-256: 572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb. Prices are median historical positive transaction prices. The cancellation-line proxy includes cancellation invoice prefix or negative quantity; it is not item return probability. Aggregated product titles and statistics adapted from UCI, CC BY 4.0. Customer IDs and invoice IDs are not exported.
 
 Data cannot establish current stock, vendor policy, fit, delivery, merchant profitability or individual customer outcomes across datasets. Data-derived artifacts must not be confused with live data. No unverified events are used for automatic model updates.
+
+## V2 extra materialization
+66,500 monthly observed price aggregates from 1,036,542 positive lines, source hash as above. The reference never equates monthly observations with live offers. The graph stores source, evidence class, valid interval, and recorded/knowledge time; correction tests use fictional assertions only. See [startup architecture](STARTUP_ARCHITECTURE.md).

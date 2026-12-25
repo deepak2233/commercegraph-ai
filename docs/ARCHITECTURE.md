@@ -1,3 +1,7 @@
+# V1 reference architecture (historical)
+
+For current temporal graph v2 and enterprise target, see [Startup architecture](STARTUP_ARCHITECTURE.md).
+
 # CommerceGraph AI | High-level system design
 
 ## Problem and novelty hypothesis

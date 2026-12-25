@@ -9,13 +9,7 @@ def sha(p):
     with p.open("rb") as f:
         for chunk in iter(lambda:f.read(1024*1024),b""):h.update(chunk)
     return h.hexdigest()
-def run(raw,out,download=True):
-    raw=Path(raw);out=Path(out);raw.parent.mkdir(parents=True,exist_ok=True);out.parent.mkdir(parents=True,exist_ok=True)
-    if not raw.exists():
-        if not download:raise FileNotFoundError(raw)
-        tmp=raw.with_suffix(".partial")
-        try:urllib.request.urlretrieve(SOURCE,tmp);tmp.replace(raw)
-        finally:tmp.unlink(missing_ok=True)
+def load_transactions(raw):
     with zipfile.ZipFile(raw) as z:
         name=next(x for x in z.namelist() if x.lower().endswith(".xlsx"))
         if z.getinfo(name).file_size>500_000_000:raise ValueError("Unexpected xlsx size")
@@ -35,6 +29,16 @@ def run(raw,out,download=True):
     d=d[d.unitprice.gt(0)&d.quantity.ne(0)&d.description.astype(str).str.strip().ne("")]
     d["stockcode"]=d.stockcode.astype(str); d["cancelled"]=d.invoiceno.astype(str).str.upper().str.startswith("C")|d.quantity.lt(0)
     d=d[d.stockcode.str.match(r"^[0-9]{5}[A-Za-z0-9]*$")]
+    return d,n
+
+def run(raw,out,download=True):
+    raw=Path(raw);out=Path(out);raw.parent.mkdir(parents=True,exist_ok=True);out.parent.mkdir(parents=True,exist_ok=True)
+    if not raw.exists():
+        if not download:raise FileNotFoundError(raw)
+        tmp=raw.with_suffix(".partial")
+        try:urllib.request.urlretrieve(SOURCE,tmp);tmp.replace(raw)
+        finally:tmp.unlink(missing_ok=True)
+    d,n=load_transactions(raw)
     groups=d.groupby("stockcode",sort=True)
     products=[]
     for id,g in groups:

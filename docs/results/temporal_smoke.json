@@ -1,0 +1,184 @@
+{
+  "scope": "Single process, local TestClient, warm graph, 3 sequential requests per case; not production load or relevance benchmark.",
+  "startup_ms": 10637.59,
+  "graph_facts": 155482,
+  "fact_types": {
+    "CO_PURCHASED_WITH": 58823,
+    "HISTORICAL_REFERENCE_PRICE": 4634,
+    "HISTORICAL_TITLE": 4634,
+    "OBSERVED_MONTH_PRICE": 66500,
+    "TITLE_TOKEN": 20891
+  },
+  "monthly_observations": 66500,
+  "example_timeline_sku": "21066",
+  "timeline_examples": [
+    {
+      "max_gbp": 1.25,
+      "median_gbp": 0.38,
+      "min_gbp": 0.38,
+      "month": "2009-12",
+      "positive_lines": 8,
+      "semantics": "Monthly aggregation window, not continuous offer validity."
+    },
+    {
+      "max_gbp": 2.51,
+      "median_gbp": 1.25,
+      "min_gbp": 0.38,
+      "month": "2010-01",
+      "positive_lines": 7,
+      "semantics": "Monthly aggregation window, not continuous offer validity."
+    },
+    {
+      "max_gbp": 1.25,
+      "median_gbp": 1.25,
+      "min_gbp": 1.25,
+      "month": "2010-02",
+      "positive_lines": 4,
+      "semantics": "Monthly aggregation window, not continuous offer validity."
+    },
+    {
+      "max_gbp": 1.25,
+      "median_gbp": 1.25,
+      "min_gbp": 1.25,
+      "month": "2010-03",
+      "positive_lines": 3,
+      "semantics": "Monthly aggregation window, not continuous offer validity."
+    }
+  ],
+  "cases": [
+    {
+      "request": {
+        "query": "vintage mug"
+      },
+      "state": "ok",
+      "candidate_count": 165,
+      "retrieval_counts": {
+        "lexical": 100,
+        "graph_title": 100,
+        "graph_related": 0,
+        "graph_only": 65
+      },
+      "top_sku": "21066",
+      "top_title": "VINTAGE RED MUG",
+      "verify": {
+        "valid": true,
+        "reason": "signature_snapshot_and_current_evidence_match",
+        "external_action_allowed": false,
+        "permission": "historical_discovery_only",
+        "fact_count": 1
+      },
+      "three_sequential_testclient_runs_ms": [
+        225.55,
+        232.43,
+        228.37
+      ],
+      "median_ms": 228.37
+    },
+    {
+      "request": {
+        "related_to": "21066"
+      },
+      "state": "ok",
+      "candidate_count": 18,
+      "retrieval_counts": {
+        "lexical": 0,
+        "graph_title": 0,
+        "graph_related": 18,
+        "graph_only": 18
+      },
+      "top_sku": "21067",
+      "top_title": "VINTAGE RED TEATIME MUG",
+      "verify": {
+        "valid": true,
+        "reason": "signature_snapshot_and_current_evidence_match",
+        "external_action_allowed": false,
+        "permission": "historical_discovery_only",
+        "fact_count": 2
+      },
+      "three_sequential_testclient_runs_ms": [
+        51.78,
+        42.66,
+        47.84
+      ],
+      "median_ms": 47.84
+    },
+    {
+      "request": {
+        "query": "ceramic mug",
+        "required_attributes": {
+          "material": "ceramic"
+        }
+      },
+      "state": "blocked",
+      "candidate_count": 123,
+      "retrieval_counts": {
+        "lexical": 100,
+        "graph_title": 100,
+        "graph_related": 0,
+        "graph_only": 23
+      },
+      "top_sku": null,
+      "top_title": null,
+      "verify": null,
+      "three_sequential_testclient_runs_ms": [
+        172.52,
+        176.34,
+        99.47
+      ],
+      "median_ms": 172.52
+    },
+    {
+      "request": {
+        "query": "mug",
+        "require_in_stock": true
+      },
+      "state": "blocked",
+      "candidate_count": 86,
+      "retrieval_counts": {
+        "lexical": 86,
+        "graph_title": 86,
+        "graph_related": 0,
+        "graph_only": 0
+      },
+      "top_sku": null,
+      "top_title": null,
+      "verify": null,
+      "three_sequential_testclient_runs_ms": [
+        70.12,
+        75.86,
+        75.23
+      ],
+      "median_ms": 75.23
+    },
+    {
+      "request": {
+        "query": "mug",
+        "max_price": 3,
+        "price_kind": "historical_reference"
+      },
+      "state": "ok",
+      "candidate_count": 86,
+      "retrieval_counts": {
+        "lexical": 86,
+        "graph_title": 86,
+        "graph_related": 0,
+        "graph_only": 0
+      },
+      "top_sku": "21066",
+      "top_title": "VINTAGE RED MUG",
+      "verify": {
+        "valid": true,
+        "reason": "signature_snapshot_and_current_evidence_match",
+        "external_action_allowed": false,
+        "permission": "historical_discovery_only",
+        "fact_count": 2
+      },
+      "three_sequential_testclient_runs_ms": [
+        80.53,
+        100.9,
+        209.53
+      ],
+      "median_ms": 100.9
+    }
+  ]
+}

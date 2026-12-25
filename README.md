@@ -4,6 +4,14 @@
 
 ![Status](https://img.shields.io/badge/status-reference%20implementation-teal) ![Python](https://img.shields.io/badge/Python-3.12-blue)
 
+## CommerceGraph 2.0: Proof-carrying temporal intelligence
+
+The v2 reference now materializes indexed, persistent bitemporal property-graph facts from the licensed historical catalog, basket edges and actual monthly price observations. Graph traversal participates in retrieval, typed constraints query evidence, and a separate recomputation function verifies short-lived HMAC-signed discovery certificates. It does not infer verified material from a title, price validity from a monthly aggregate, or compatibility from shared baskets.
+
+**[Startup architecture and full HLD/LLD](docs/STARTUP_ARCHITECTURE.md)** · [Implementation master prompt](docs/MASTER_PROMPT.md) · [Temporal browser workbench](https://commercegraph-ai.vercel.app/temporal.html)
+
+The hosted workbench is a browser-only historical explorer; signing, knowledge-time storage, and server-side verification require the locally run FastAPI service. Proofs never authorize an external action. No merchant integrations or causal revenue estimates have been validated.
+
 ## Quick start
 ```bash
 python -m venv .venv
@@ -11,7 +19,7 @@ source .venv/bin/activate   # Windows: .venv\\Scripts\\activate
 python -m pip install -r requirements.txt
 uvicorn commercegraph.api:app --host 127.0.0.1 --port 8000
 ```
-Open **http://127.0.0.1:8000**. API documentation: **http://127.0.0.1:8000/docs** in demo mode. No API key or cloud account is needed in local demo mode. A fresh clone runs against the attributed, compressed historical catalog and recommendation artifacts in [data/demo](data/demo/README.md). No original transaction download is required. Regenerate them separately with `python -m pipelines.retail` and `python -m pipelines.recommend` to reproduce the pipelines.
+Open **http://127.0.0.1:8000** or **http://127.0.0.1:8000/temporal.html** (v2). API documentation: **http://127.0.0.1:8000/docs** in demo mode. No API key or cloud account is needed in local demo mode. A fresh clone runs against the attributed, compressed historical catalog and recommendation artifacts in [data/demo](data/demo/README.md). No original transaction download is required. Regenerate them separately with `python -m pipelines.retail` and `python -m pipelines.recommend` to reproduce the pipelines. Regenerate monthly history with `python -m pipelines.temporal` after obtaining the original UCI ZIP.
 
 Try:
 - `vintage ceramic mug` — actual historical catalog retrieval
@@ -46,7 +54,7 @@ flowchart LR
   REC --> API
   API --> UI[Decision Studio]
 ```
-See [system design](docs/ARCHITECTURE.md), [data and research](docs/DATA_AND_RESEARCH.md), [master prompt](docs/MASTER_PROMPT.md) and [ontology](ontology/commerce.ttl).
+See [v2 startup system design](docs/STARTUP_ARCHITECTURE.md), [v1 reference system design](docs/ARCHITECTURE.md), [data and research](docs/DATA_AND_RESEARCH.md), [master prompt](docs/MASTER_PROMPT.md) and [ontology](ontology/commerce.ttl).
 
 ## Real data and training
 UCI Online Retail II (Chen, D., CC BY 4.0, DOI 10.24432/C5CG6D): 1,067,371 source rows, 1,055,161 cleaned rows, 4,634 eligible historical products in the verified run. No live prices, stock, delivery, true return labels or commercial effect estimates.
@@ -83,7 +91,7 @@ docker compose up --build
 Container image excludes raw data; Compose uses the bundled historical catalog and mounts writable runtime. CI includes synthetic unit fixtures and a smoke test on the attributed, bundled historical data.
 
 ## Safety and deployment
-Demo binds to localhost. CG_MODE=production requires a JSON map of API keys (32+ random chars) to tenant identifiers in CG_TENANT_KEYS; use a secrets manager, HTTPS, gateway request limits, rate limiting and separate merchant infrastructure. Public research catalog shared; ledger tenant-isolated. This is **not enterprise production-ready**: no live connectors, signed webhooks, HA, comprehensive multitenant catalog authorization, real refunds, current prices, full multilingual understanding or actual causal revenue validation. No sensitive client data should be loaded into the demo. See architecture for rollout and SLO design, and [security threat model](docs/SECURITY.md).
+Demo binds to localhost. CG_MODE=production requires a JSON map of API keys (32+ random chars) to tenant identifiers in CG_TENANT_KEYS and a persistent 32-byte or longer CG_PROOF_KEY; use a secrets manager, HTTPS, gateway request limits, rate limiting and separate merchant infrastructure. Public research catalog shared; ledger tenant-isolated. This is **not enterprise production-ready**: no live connectors, signed webhooks, HA, comprehensive multitenant catalog authorization, real refunds, current prices, full multilingual understanding or actual causal revenue validation. No sensitive client data should be loaded into the demo. See architecture for rollout and SLO design, and [security threat model](docs/SECURITY.md).
 
 ## Repository layout
 ```

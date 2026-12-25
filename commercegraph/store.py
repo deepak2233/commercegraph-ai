@@ -19,8 +19,8 @@ class Ledger:
             """)
     def connect(self):
         c=sqlite3.connect(self.path,timeout=5);c.row_factory=sqlite3.Row;c.execute("PRAGMA busy_timeout=5000");return c
-    def save_decision(self,tenant,decision):
-        d={**decision,"decision_id":str(uuid.uuid4()),"created_at":utc()}
+    def save_decision(self,tenant,decision,decision_id=None):
+        d={**decision,"decision_id":decision_id or str(uuid.uuid4()),"created_at":utc()}
         s=canonical(d);digest=hashlib.sha256(s.encode()).hexdigest()
         with self.connect() as c:c.execute("INSERT INTO decisions VALUES (?,?,?,?,?)",(tenant,d["decision_id"],d["created_at"],s,digest))
         return d
@@ -30,7 +30,7 @@ class Ledger:
         if hashlib.sha256(r["payload"].encode()).hexdigest()!=r["digest"]:raise Conflict("Decision integrity check failed")
         return json.loads(r["payload"])
     def list(self,tenant,limit=20):
-        with self.connect() as c:rows=c.execute("SELECT payload FROM decisions WHERE tenant=? ORDER BY created DESC LIMIT ?",(tenant,limit)).fetchall()
+        with self.connect() as c:rows=c.execute("SELECT payload FROM decisions WHERE tenant=? AND json_extract(payload,'$.api_version') IS NULL ORDER BY created DESC LIMIT ?",(tenant,limit)).fetchall()
         return [{"decision_id":d["decision_id"],"created_at":d["created_at"],"status":d["status"],"query":d["constraints"]["query"],"result_count":len(d["results"])} for d in map(lambda r:json.loads(r["payload"]),rows)]
     def once(self,table,tenant,key,request,make):
         if table not in ("actions","events"):raise ValueError("invalid table")
