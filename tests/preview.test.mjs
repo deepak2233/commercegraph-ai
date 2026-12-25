@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {gunzipSync} from "node:zlib";
+import {createPreview} from "../web/preview-engine.mjs";
+const load=async n=>JSON.parse(gunzipSync(await readFile("data/demo/"+n+".json.gz")).toString());
+const p=createPreview(await load("catalog"),await load("recommendations"));
+assert.equal(p.request("manifest").product_count,4634);
+const search=q=>p.request("search","POST",{query:q});
+const d=search("vintage ceramic mug");assert.equal(d.status,"ok");assert(d.results.length>0);
+assert.equal(search("ceramic mug in stock").status,"blocked");
+assert.equal(search("mug without handle").status,"clarify");
+assert.equal(search("ceramic mug under £3").status,"blocked");
+const budget=p.request("search","POST",{query:"ceramic mug under £3",allow_historical_price:true});assert.equal(budget.status,"ok");assert(budget.results.every(x=>x.product.reference_price<=3));
+assert(p.request("recommendations/21232").results.length>0);
+const action={decision_id:d.decision_id,product_id:d.results[0].product.id,action:"reserve",idempotency_key:"test"};assert.equal(p.request("actions","POST",action).external_effect,false);assert.equal(p.request("actions","POST",action).state,"blocked");
+assert.equal(p.request("metrics").actions,1);
+assert.equal(p.request("decisions/"+d.decision_id).status,"ok");
+console.log("Browser preview passed: real data, search, explicit budget, inventory, clarification, recommendation, idempotency, action blocking and replay.");

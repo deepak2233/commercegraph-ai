@@ -20,6 +20,11 @@ Try:
 - `mug without handle` — requires clarification
 - Inspect a returned item, view evidence graph and related historical basket items, click Explain or Reserve. Reservation and external actions are blocked.
 
+## Interactive hosted research preview
+The static demo uses the same historical aggregates, a browser implementation of the hybrid retrieval and policy rules, and local session-memory decisions. It does not send queries to a server, use the FastAPI SQLite ledger, or execute commerce actions. This is a portfolio preview, not a hosted production API.
+
+Build locally: `node scripts/build-preview.mjs`, then `python -m http.server 8080 --directory dist`. Vercel can build the static site directly using the included configuration.
+
 ## Architecture
 ```mermaid
 flowchart LR

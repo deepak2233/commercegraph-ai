@@ -7,3 +7,4 @@ data/runtime/
 data/artifacts/
 *.sqlite*
 .pytest_cache/
+dist/

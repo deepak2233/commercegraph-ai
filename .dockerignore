@@ -4,3 +4,5 @@ data/raw
 data/runtime
 data/artifacts
 __pycache__
+
+dist/
