@@ -1,0 +1,17 @@
+{
+  "dataset": "Amazon ESCI",
+  "locale": "us",
+  "train_pairs": 67689,
+  "test_pairs": 63164,
+  "train_queries": 3000,
+  "test_queries": 3000,
+  "baseline_ndcg_at_10": 0.8095754786602875,
+  "ridge_ndcg_at_10": 0.8139299656948155,
+  "weights": [
+    1.003246899951542,
+    0.49327396125058925,
+    -0.09784525057095139
+  ],
+  "intercept": 1.423102222057469,
+  "scope": "Judged-pair reranking only; not full catalog retrieval, sales, or causal effect."
+}

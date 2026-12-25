@@ -1,0 +1,5 @@
+@prefix cg: <https://commercegraph.example/ontology#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+cg:ProductShape a sh:NodeShape ; sh:targetClass cg:Product ;
+ sh:property [sh:path cg:SUPPORTED_BY ; sh:minCount 1 ; sh:class cg:HistoricalTransactionEvidence] ;
+ sh:property [sh:path cg:EVALUATED_UNDER ; sh:minCount 1 ; sh:class cg:Policy] .

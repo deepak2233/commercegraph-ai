@@ -1,0 +1,8 @@
+{
+  "requests": 40,
+  "concurrency": 8,
+  "p50_ms": 443.27,
+  "p95_ms": 816.42,
+  "wall_seconds": 2.72,
+  "scope": "local HTTP smoke only; each measurement creates a new HTTP client; not production load test"
+}

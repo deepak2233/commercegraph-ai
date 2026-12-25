@@ -1,0 +1,10 @@
+{
+  "dataset": "UCI Online Retail II",
+  "cutoff": "2011-09-01",
+  "train_baskets": 28488,
+  "test_baskets": 6646,
+  "evaluated_test_baskets": 6498,
+  "popularity_recall_at_10": 0.034129565941841994,
+  "cooccurrence_recall_at_10": 0.10243560323231678,
+  "scope": "Basket item completion with temporal holdout. Known-item subset, deterministic seed; not personalized recommendation or causal lift."
+}

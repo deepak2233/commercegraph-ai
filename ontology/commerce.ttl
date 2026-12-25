@@ -1,0 +1,19 @@
+@prefix cg: <https://commercegraph.example/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+cg:Product a owl:Class .
+cg:CustomerRequirement a owl:Class .
+cg:HistoricalTransactionEvidence a owl:Class .
+cg:ReferencePrice a owl:Class .
+cg:Dataset a owl:Class .
+cg:Policy a owl:Class .
+cg:Decision a owl:Class .
+cg:Action a owl:Class .
+cg:Outcome a owl:Class .
+cg:SUPPORTED_BY a owl:ObjectProperty ; rdfs:domain cg:Product ; rdfs:range cg:HistoricalTransactionEvidence .
+cg:DERIVED_FROM a owl:ObjectProperty ; rdfs:range cg:Dataset .
+cg:EVALUATED_UNDER a owl:ObjectProperty ; rdfs:range cg:Policy .
+cg:HAS_HISTORICAL_PRICE a owl:ObjectProperty ; rdfs:domain cg:Product ; rdfs:range cg:ReferencePrice .
+cg:validTime a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+cg:policyVersion a owl:DatatypeProperty ; rdfs:range xsd:string .

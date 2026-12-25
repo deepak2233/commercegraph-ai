@@ -1,0 +1,6 @@
+.git
+.venv
+data/raw
+data/runtime
+data/artifacts
+__pycache__

@@ -1,0 +1,16 @@
+services:
+  api:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      CG_MODE: demo
+      CG_CATALOG: /app/data/demo/catalog.json.gz
+      CG_DB: /app/state/ledger.sqlite3
+    volumes:
+      - ./data/runtime:/app/state
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]

@@ -1,0 +1,14 @@
+{
+  "dataset": "UCI Online Retail II",
+  "doi": "10.24432/C5CG6D",
+  "license": "CC BY 4.0",
+  "source_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+  "source_rows": 1067371,
+  "eligible_rows": 1055161,
+  "catalog_products": 4634,
+  "source_period": "2009-2011",
+  "price_semantics": "Historical median positive transaction unit price, GBP; not current retail offer.",
+  "outcome_semantics": "Smoothed cancelled/negative transaction-line fraction; not verified returns, fit or causal effect.",
+  "contains_customer_ids": false
+}
